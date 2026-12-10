@@ -8,19 +8,16 @@ export const About = ({ statusColor }: { statusColor: string | undefined }) => {
 
   return (
     <div className="text-secondary items-center">
-      <p>
-        J.Esteban, {age} years old. &ensp;&ensp;&ensp;
-        <span className="text-[0.75rem] font-bold">Español & English</span>
-        <br />
-        Computer Science student and back-end developer
-        <br />
-        <br />
-        Experience using Linux and High performance Computing
-        <br /> I enjoy videogames and music as well as coding and learning
+      <h1 className="text-5xl font-bold">J.Esteban</h1>
+      <p className="mt-1 text-xl font-bold text-accent">Security developer</p>
+      <p className="mt-1 text-sm text-muted-foreground">
+        Computer Science graduate · {age} · Español, English &amp; <span lang="ja">日本語</span>
       </p>
-      <br />
-      <p>Technologies I commonly use:</p>
-      <br />
+      <p className="mt-5 max-w-[34rem]">
+        I work with Linux and high performance computing. Outside work, I enjoy
+        video games, music and learning new things.
+      </p>
+      <p className="mt-6">Technologies I commonly use:</p>
       <TechStack statusColor={statusColor} />
       <br />
     </div>

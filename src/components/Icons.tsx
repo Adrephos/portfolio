@@ -1,3 +1,5 @@
+import { siNixos, siRust } from "simple-icons";
+
 export const GitHubIcon = () => {
   return (
     <svg width="30" height="30" viewBox="0 0 49 49" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -63,10 +65,18 @@ export const PythonIcon = () => {
   );
 };
 
-export const FirebaseIcon = () => {
+export const RustIcon = () => {
   return (
-    <svg width="30" height="30" viewBox="0 0 49 49" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M11.9071 30.1565L15.5767 6.71793C15.7039 5.91998 16.7793 5.7282 17.1573 6.44396L21.1018 13.8002L11.9071 30.1565ZM38 35.8518L34.4987 14.2625C34.3922 13.5913 33.5504 13.3173 33.0659 13.8002L11 35.8518L23.2115 42.6841C23.5894 42.8913 24.0137 43 24.445 43C24.8763 43 25.3007 42.8913 25.6785 42.6841L38 35.8518ZM28.0872 17.016L25.2594 11.6563C24.9432 11.0467 24.0774 11.0467 23.7613 11.6563L11.3402 33.7285L28.0872 17.016Z" fill="#F58220" />
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="var(--foreground)" xmlns="http://www.w3.org/2000/svg">
+      <path d={siRust.path} />
+    </svg>
+  );
+};
+
+export const NixIcon = () => {
+  return (
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="#7ebae4" xmlns="http://www.w3.org/2000/svg">
+      <path d={siNixos.path} />
     </svg>
   );
 };
