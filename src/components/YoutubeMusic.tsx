@@ -33,11 +33,12 @@ export const YoutubeMusic = ({
             ) : `https://cdn.discordapp.com/app-assets/${ytMusic.application_id}/${ytMusic.assets?.large_image}.webp`
         }
         alt="activity"
+        referrerPolicy="no-referrer"
         className="mr-3 h-[5.5rem] min-w-[5.5rem] rounded-lg transition duration-500 transform hover:-scale-x-100"
       />
 
       <div className="flex flex-col overflow-hidden text-secondary">
-        <p className="text-[0.9rem] font-bold text-[#1ed760]">
+        <p className="text-[0.9rem] font-bold text-accent">
           Listening to YouTube Music...
         </p>
         <p className="text-[0.8rem] font-bold">{shortString(ytMusic.details!)}</p>

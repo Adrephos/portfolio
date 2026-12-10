@@ -8,7 +8,7 @@ export const Projects = ({ statusColor }: { statusColor: string | undefined }) =
           Featured Projects
         </p>
       </div>
-      <div className="grid max-w-[43.75rem] grid-cols-1 gap-y-6 gap-x-8 md:grid-cols-2">
+      <div className="grid max-w-[43.75rem] auto-rows-fr grid-cols-1 gap-y-6 gap-x-8 md:grid-cols-2">
         <ProjectCard
           title="Tsumu 積"
           desc="Language immersion tracker for YouTube & Netflix"

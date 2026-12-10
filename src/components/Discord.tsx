@@ -12,7 +12,7 @@ export const Discord = ({
     (activity) => activity.type === 0 && !activity.name.startsWith("YouTube")
   );
 
-  const [style, setStyle] = useState({});
+  const [hovered, setHovered] = useState(false);
   const [cover, setCover] = useState(null)
 
   useEffect(() => {
@@ -36,13 +36,14 @@ export const Discord = ({
     getCover()
   }, [mainActivity])
 
-  useEffect(() => {
-    setStyle({
-      backgroundColor: statusColor,
-      'border-color': statusColor,
-      'border-width': '0.2rem',
-    });
-  }, [statusColor]);
+  const offline = !lanyard || lanyard.discord_status === "offline";
+  const style = {
+    borderWidth: "0.2rem",
+    borderStyle: "solid",
+    borderColor: statusColor,
+    backgroundColor: hovered ? "transparent" : statusColor,
+    color: offline ? "var(--foreground)" : hovered ? statusColor : "var(--secondary-foreground)",
+  };
 
   return (
     <div className="flex flex-col items-center">
@@ -111,29 +112,11 @@ export const Discord = ({
         rel="noopener noreferrer"
       >
         <div
-          className="max-w-max rounded-lg p-2 px-5 font-bold text-secondary transition-all hover:-translate-y-1 active:translate-y-1"
+          className="max-w-max rounded-lg p-2 px-5 font-bold transition-all hover:-translate-y-1 active:translate-y-1"
           style={style}
-          onMouseEnter={() =>
-            setStyle({
-              'border-width': '0.2rem',
-              'border-color': statusColor,
-              color: statusColor,
-            })
-          }
-          onMouseLeave={() =>
-            setStyle({
-              'border-width': '0.2rem',
-              'border-color': statusColor,
-              backgroundColor: statusColor,
-            })
-          }
-          onPointerDown={() =>
-            setStyle({
-              'border-width': '0.2rem',
-              'border-color': statusColor,
-              color: statusColor,
-            })
-          }
+          onMouseEnter={() => setHovered(true)}
+          onMouseLeave={() => setHovered(false)}
+          onPointerDown={() => setHovered(true)}
         >
           {lanyard
             ? lanyard.discord_status.charAt(0).toUpperCase() +

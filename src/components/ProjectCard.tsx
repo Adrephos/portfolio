@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 export const ProjectCard = ({
@@ -7,7 +6,6 @@ export const ProjectCard = ({
   color,
   lang,
   url,
-  statusColor,
 }: {
   title: string;
   desc: string;
@@ -16,28 +14,19 @@ export const ProjectCard = ({
   url: string;
   statusColor: string | undefined;
 }) => {
-  const [style, setStyle] = useState({});
-  useEffect(() => {
-    setStyle({
-      'border-color': "#131313",
-    });
-  }, [statusColor]);
 
-  const cardClassName = "flex flex-wrap items-center overflow-hidden rounded-lg bg-primary border border-primary text-secondary outline-none transition-all  hover:-translate-y-1 active:translate-y-1";
+  const cardClassName = "flex h-full flex-col overflow-hidden rounded-lg bg-card/85 backdrop-blur-sm border border-border hover:border-accent text-secondary outline-none transition-all  hover:-translate-y-1 active:translate-y-1";
   const cardProps = {
     className: cardClassName,
-    style,
-    onMouseEnter: () => setStyle({ 'border-color': statusColor }),
-    onMouseLeave: () => setStyle({ 'border-color': '#131313' }),
   };
 
   const content = (
     <>
       <div className="mx-[1rem] mt-[0.5rem]">
         <p className="text-[1rem] font-bold">{title}</p>
-        <p className="text-[0.95rem] text-neutral-400">{desc}</p>
+        <p className="text-[0.95rem] text-muted-foreground">{desc}</p>
       </div>
-      <div className="mx-[1rem] my-[0.5rem] flex w-full flex-row items-center">
+      <div className="mx-[1rem] mt-auto flex flex-row items-center py-[0.5rem]">
         <div
           className="mr-[0.5rem] h-[0.7rem] w-[0.7rem] rounded-full"
           style={{ backgroundColor: color }}

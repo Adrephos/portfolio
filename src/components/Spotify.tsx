@@ -22,7 +22,7 @@ export const Spotify = ({
         />
       </a>
       <div className="flex flex-col truncate text-secondary">
-        <p className="text-[0.9rem] font-bold text-[#1ed760]">
+        <p className="text-[0.9rem] font-bold text-accent">
           Listening to spotify...
         </p>
         <p className="text-[0.8rem] font-bold">{shortString(spotify.song ?? '')}</p>
