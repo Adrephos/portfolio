@@ -1,4 +1,3 @@
-import './App.css';
 import { useLanyardWS } from "use-lanyard";
 import { Discord } from "./components/Discord"
 import { Footer } from "./components/Footer"
@@ -52,12 +51,12 @@ export const App = () => {
       </div>
       <div className="flex flex-wrap flex-row-reverse h-full justify-around">
         <div className="flex flex-col p-5 lg:w-2/5 lg:border-l-2 items-center justify-center h-auto">
-          <About statusColor={statusColor} />
+          <About />
           <Discord lanyard={data} statusColor={statusColor} />
         </div>
         <div className="flex flex-col lg:w-3/5 py-0 px-5 items-center justify-around h-auto">
-          <Projects statusColor={statusColor} />
-          <Playlists statusColor={statusColor} />
+          <Projects />
+          <Playlists />
           <Footer lanyard={data} />
         </div>
       </div>

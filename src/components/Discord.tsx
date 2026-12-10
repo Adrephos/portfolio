@@ -47,7 +47,7 @@ export const Discord = ({
 
   return (
     <div className="flex flex-col items-center">
-      <div className="my-5 flex h-[9.37rem] min-w-[18.75rem] px-5 items-center justify-center rounded-lg bg-opacity-0">
+      <div className="my-5 flex h-[9.37rem] min-w-[18.75rem] px-5 items-center justify-center rounded-lg">
         {mainActivity ? (
           <div className="flex flex-row items-center">
             <div className="relative w-fit">

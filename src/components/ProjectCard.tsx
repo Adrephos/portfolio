@@ -12,7 +12,6 @@ export const ProjectCard = ({
   color: string;
   lang: string;
   url: string;
-  statusColor: string | undefined;
 }) => {
 
   const cardClassName = "flex h-full flex-col overflow-hidden rounded-lg bg-card/85 backdrop-blur-sm border border-border hover:border-accent text-secondary outline-none transition-all  hover:-translate-y-1 active:translate-y-1";

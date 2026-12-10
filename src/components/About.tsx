@@ -1,6 +1,6 @@
 import { TechStack } from "./TechStack";
 
-export const About = ({ statusColor }: { statusColor: string | undefined }) => {
+export const About = () => {
   const today = new Date();
   const ageMillis = today.getTime() - new Date('2003-12-19').getTime();
   const age = Math.floor(ageMillis / 31556952000);
@@ -18,7 +18,7 @@ export const About = ({ statusColor }: { statusColor: string | undefined }) => {
         video games, music and learning new things.
       </p>
       <p className="mt-6">Technologies I commonly use:</p>
-      <TechStack statusColor={statusColor} />
+      <TechStack />
       <br />
     </div>
   );

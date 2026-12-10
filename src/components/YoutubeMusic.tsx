@@ -15,7 +15,7 @@ export const YoutubeMusic = ({
 
   return ytMusic ? (
     <div
-      className="flex h-[8rem] max-w-[90%] sm:max-w-[23rem] items-center justify-center rounded-lg bg-opacity-0">
+      className="flex h-[8rem] max-w-[90%] sm:max-w-[23rem] items-center justify-center rounded-lg">
       <img
         src={
           ytMusic.assets?.large_image?.startsWith(
@@ -50,7 +50,7 @@ export const YoutubeMusic = ({
       </div>
     </div >
   ) : (
-    <div className="flex h-[6.25rem] w-[18.75rem] items-center rounded-lg bg-opacity-0 p-2 text-center">
+    <div className="flex h-[6.25rem] w-[18.75rem] items-center rounded-lg p-2 text-center">
       <p className="text-secondary">
         I'm not listening to anything right now
       </p>

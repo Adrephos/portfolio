@@ -1,6 +1,6 @@
 import { ProjectCard } from "./ProjectCard";
 
-export const Projects = ({ statusColor }: { statusColor: string | undefined }) => {
+export const Projects = () => {
   return (
     <div className="flex flex-col items-center justify-center mb-5 lg:mb-0">
       <div className="self-start">
@@ -15,7 +15,6 @@ export const Projects = ({ statusColor }: { statusColor: string | undefined }) =
           color="#cb65aa"
           lang="TypeScript"
           url="/tsumu"
-          statusColor={statusColor}
         />
         <ProjectCard
           title="Optika"
@@ -23,7 +22,6 @@ export const Projects = ({ statusColor }: { statusColor: string | undefined }) =
           color="#ffe873"
           lang="Python"
           url="https://github.com/DanielPalacios05/OptikaProject"
-          statusColor={statusColor}
         />
         <ProjectCard
           title="shux-api"
@@ -31,7 +29,6 @@ export const Projects = ({ statusColor }: { statusColor: string | undefined }) =
           color="#00ACD7"
           lang="Go"
           url="https://github.com/shuxbot/shux-api"
-          statusColor={statusColor}
         />
         <ProjectCard
           title="Spring Chat"
@@ -39,7 +36,6 @@ export const Projects = ({ statusColor }: { statusColor: string | undefined }) =
           color="#f8991c"
           lang="Java"
           url="https://github.com/Adrephos/spring-websocket-chat"
-          statusColor={statusColor}
         />
       </div>
     </div>
