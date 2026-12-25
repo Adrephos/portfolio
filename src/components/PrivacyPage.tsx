@@ -1,122 +1,126 @@
+import type { ReactNode } from "react";
 import { TsumuLayout, TsumuSection } from "./TsumuLayout";
 
-const SECTIONS: { heading: string; body: React.ReactNode }[] = [
+// The same text as PRIVACY.md in the Tsumu repository: change both together.
+
+const B = ({ children }: { children: ReactNode }) => (
+  <strong className="text-secondary">{children}</strong>
+);
+
+const C = ({ children }: { children: ReactNode }) => (
+  <code className="text-green break-words">{children}</code>
+);
+
+const List = ({ children }: { children: ReactNode }) => (
+  <ul className="my-3 first:mt-0 last:mb-0 flex flex-col gap-2 list-disc pl-5">{children}</ul>
+);
+
+const SECTIONS: { heading: string; body: ReactNode }[] = [
   {
-    heading: "Data collected and where it lives",
+    heading: "Summary",
+    body: (
+      <List>
+        <li>Tsumu is a browser extension that measures the time you spend in the language you are learning.</li>
+        <li>Your data is stored in your browser. Nothing is sent to Tsumu's developer. There is no Tsumu account or server, and no analytics or tracking.</li>
+        <li>To work on YouTube, Tsumu sends YouTube the IDs of videos you open and, with <B>Hide non-target videos</B> on, of videos YouTube shows you.</li>
+        <li>On other sites, Tsumu asks the site whether it is a Jellyfin server and looks for videos.</li>
+        <li>Steam, Anki, Migaku and Sync (your own Google Drive) are off until you turn them on.</li>
+      </List>
+    ),
+  },
+  {
+    heading: "What is stored in your browser",
     body: (
       <>
-        <p>
-          All data Tsumu collects is stored <strong className="text-secondary">locally in your
-          browser</strong> (via IndexedDB and <code className="text-green">chrome.storage.local</code>)
-          and is never sent to Tsumu's developer. There is no Tsumu account or remote server. Two
-          optional connections talk to other services, never to Tsumu: the Steam connection, and
-          Sync, which copies your data to a private folder in your own Google Drive. Neither is on
-          until you turn it on.
-        </p>
-        <p className="mt-3">Data stored locally includes:</p>
-        <ul className="mt-2 flex flex-col gap-2 list-disc list-inside">
-          <li><strong className="text-secondary">Watch sessions</strong> — site, video ID, title, channel name, channel avatar URL, thumbnail, detected or manually-selected language, start/end times, and duration. On Jellyfin and on other sites, a session also keeps the address of the page, so the video can be reopened from your history.</li>
-          <li><strong className="text-secondary">Manual timers and entries</strong> — the language, category, title and times of activity you log yourself.</li>
-          <li><strong className="text-secondary">Settings</strong> — target language, app language, daily goals per language, custom categories, a timestamp-saving keybind, day-reset hour, the minimum length of a manual timer, the "hide non-target videos" preferences, per-channel language overrides, and the timers you pinned.</li>
-          <li><strong className="text-secondary">Saved timestamps</strong> you bookmark while watching.</li>
-          <li><strong className="text-secondary">Mining list</strong> — videos you mark for later review.</li>
-          <li><strong className="text-secondary">Videos you switched tracking off for</strong>, and <strong className="text-secondary">manual language overrides</strong> you set for individual videos.</li>
-          <li><strong className="text-secondary">Channel avatars</strong>, kept so your history can show them without asking again.</li>
-          <li><strong className="text-secondary">Steam connection (only if you set it up)</strong> — your Steam Web API key and SteamID64, the games you chose to count (with the language of each), the games you said never to count, and a game that is running and waiting for your decision. The key is stored unencrypted in this browser, like your settings, and is not part of Export. Game time is kept as watch sessions with the game's name and its store picture address.</li>
-          <li><strong className="text-secondary">Anki counting (only if you turn it on)</strong> — the address of AnkiConnect, the minutes of pause that end a sitting, the decks you chose to count (with the language of each) and, per deck, the time of the last review read. Reviews are kept as watch sessions with the deck's name.</li>
-          <li><strong className="text-secondary">Migaku counting (only if you turn it on)</strong> — the minutes of pause that end a sitting, and, per deck, the time of the last review read. Reviews are kept as watch sessions with the deck's name.</li>
-          <li><strong className="text-secondary">Sync (only if you connect it)</strong> — the sign-in token Google gave Tsumu for your Drive (it lasts about an hour and is renewed quietly), the email address of the Google account you signed in with, and a record of the files last seen in your Drive (their names, modified times and a fingerprint of each file's text). They stay in this browser and are never part of Export or of what is synced.</li>
-        </ul>
+        <List>
+          <li><B>Watch history:</B> site, video ID, title, channel or series, picture, language, times and length. On sites other than YouTube and Netflix, also the page address.</li>
+          <li><B>What you add:</B> manual timers and entries, saved timestamps, videos to mine (with the same details as your watch history), and videos you switched off.</li>
+          <li><B>Video languages:</B> those you pick and those Tsumu detects, including for YouTube videos you were only shown while <B>Hide non-target videos</B> was on.</li>
+          <li><B>Channels:</B> names and picture addresses.</li>
+          <li><B>Settings and working data:</B> your preferences, including languages set per channel; the last category you used; where you moved Tsumu's button on each site; recent statistics; which window each tab is in; and a list of deleted items, kept about 90 days.</li>
+          <li><B>Steam:</B> your API key (not encrypted), SteamID64, the games you count or never count, and a running game that is paused or waiting for your decision.</li>
+          <li><B>Anki and Migaku:</B> your options, Anki's address, the decks and languages you chose in Anki, and how far each deck was read. Reviews are kept in your history under the deck's name.</li>
+          <li><B>Sync:</B> Google's sign-in token, your Google account's email, and the names, times and fingerprints of the synced files, with the time and any error of the last sync.</li>
+        </List>
+        <p>Pictures are kept as addresses, except on Twitch and on other sites that give no picture, where Tsumu keeps a small still of the video.</p>
       </>
     ),
   },
   {
-    heading: "Network requests",
+    heading: "What is read on pages",
+    body: (
+      <List>
+        <li><B>YouTube, Netflix, Twitch and Jellyfin:</B> the video's details, language and playback. Tracking is automatic. Tsumu also listens for the timestamp key you chose; other keys are ignored.</li>
+        <li><B>Any other site:</B> Tsumu recognises a video by its title, address, length and a tiny sample of one frame. Until the Jellyfin check is answered, it also sees the addresses of files the page loads. It does not track a video until you press its button, but one you tracked before resumes by itself. While tracking, it also reads the page's address, picture and language, and the video's audio and subtitle languages.</li>
+        <li><B>Migaku</B> (<C>study.migaku.com</C>): once you turn it on, Tsumu opens a temporary copy of Migaku's database in your browser about once a minute, and after Migaku uploads reviews. It uses only deck names and languages, and when and for how long cards were answered.</li>
+      </List>
+    ),
+  },
+  {
+    heading: "Outside services",
     body: (
       <>
-        <p>
-          Tsumu does not send your watch history, settings or any other stored data anywhere,
-          except to your own Google Drive once you turn Sync on. It makes these requests:
-        </p>
-        <ul className="mt-2 flex flex-col gap-2 list-disc list-inside">
-          <li><strong className="text-secondary">YouTube's public pages and oEmbed endpoint</strong> (<code className="text-green">youtube.com/oembed</code>, a video's public watch page, a channel's public page). Tsumu puts only the video ID or channel handle in the address. They fill in a title, channel name, channel handle or avatar that the page itself did not provide, and read a video's caption-track language when the "hide non-target videos" filter or language detection needs it. They are sent without cookies, so YouTube does not see which account you are signed in to.</li>
-          <li><strong className="text-secondary">A check for Jellyfin on the page you are visiting.</strong> Jellyfin is self-hosted, so no address identifies it. On web pages other than YouTube, Netflix and Twitch, Tsumu asks the page's own server for its public <code className="text-green">/System/Info/Public</code> endpoint (without cookies) and checks whether it answers as a Jellyfin server. The request goes only to the site you are already on, and the answer is remembered for that tab session. It is not recorded.</li>
-          <li><strong className="text-secondary">Your own Jellyfin server.</strong> On a Jellyfin server, Tsumu uses the page's own client to read the playing item's audio language, title and series poster from that same server.</li>
-          <li><strong className="text-secondary">Steam, only after you connect it.</strong> Tsumu asks Steam's Web API (<code className="text-green">api.steampowered.com</code>) about your profile: which game it is running now (about every 24 seconds while the browser is open), your name and picture, and your list of owned games. These requests carry your API key and SteamID64, which is how Steam identifies you; they go to Steam and nowhere else. When you add a game by app ID, or a game's picture does not load from its guessed address, Tsumu asks Steam's public store item service for the game's name and picture addresses, sending only the app ID and no key. The pictures load from Steam's image servers (<code className="text-green">steamstatic.com</code>) when the dashboard or popup shows them. "Sign in with Steam" opens Steam's own login page in a tab; Steam sends your SteamID64 back to an address that does not exist (<code className="text-green">tsumu.invalid</code>), and Tsumu reads it from the tab's address and closes the tab. Tsumu never sees your Steam password.</li>
-          <li><strong className="text-secondary">Anki, only after you turn it on.</strong> Tsumu asks AnkiConnect, the Anki add-on running on your own computer (by default <code className="text-green">127.0.0.1:8765</code>), for the deck names and for when each card of the decks you chose was answered and how long it took. The requests never leave your machine, and what Anki holds, such as the cards' contents, is not read.</li>
-          <li><strong className="text-secondary">Migaku, only after you turn it on.</strong> Tsumu makes no request of its own. While a <code className="text-green">study.migaku.com</code> tab is open, about once a minute, it reads the review database Migaku keeps in that page's own browser storage: the deck names and, for each answered card, when it was answered and how long it took. The cards' contents are not read. It also notices when the page calls Migaku's own server to upload new reviews (that the call happened, not what it carries), as a hint to read again.</li>
-          <li><strong className="text-secondary">Google Drive, only after you turn on Sync.</strong> You sign in with Google in a window Google serves (Tsumu never sees your Google password) and allow one thing: access to the private application-data folder of your Drive (the scope <code className="text-green">drive.appdata</code>). Tsumu can read and write only that folder, which holds files it created; it cannot see anything else in your Drive. The requests go to Google (<code className="text-green">googleapis.com</code> and <code className="text-green">accounts.google.com</code>) and nowhere else. They list the files in that folder, download those that changed, and upload the ones your changes affect: one file per month of watch sessions and one file for the rest. Once, when you sign in, Tsumu also asks Drive for the email address of the account (<code className="text-green">drive/v3/about</code>), to name that account in later quiet sign-ins and to show it in Settings. Sync runs about once every 15 minutes, a minute after a session ends, when you open the popup or the dashboard or start the browser, and when you press Sync now. The sign-in lasts about an hour; Tsumu renews it without showing anything while you are still signed in to Google in this browser, and asks you to connect again when it cannot. Sync works in Chrome-based browsers; it is not available in Firefox yet.</li>
-        </ul>
-        <p className="mt-3">
-          What goes into the Drive files: your closed watch sessions, saved timestamps, mined
-          videos, channel names and avatar addresses, per-video and per-channel language choices,
-          the videos you switched tracking off for, your settings, a list of what you deleted (so
-          a deletion reaches your other devices, kept for about 90 days), and the portable part of
-          the Steam, Anki and Migaku settings (the games, decks and gaps you chose, and the Migaku
-          switch). What never goes in them: a session still running, your Steam API key and
-          SteamID64, the AnkiConnect address, the points Anki and Migaku were read up to, and the
-          Google sign-in token. The files are plain JSON, not encrypted by Tsumu, and are
-          protected by your Google account. Tsumu's developer has no access to them.
-        </p>
-        <p className="mt-3">
-          On Twitch and Netflix, Tsumu reads what the page has already loaded and makes no
-          requests of its own. There is no analytics, tracking, or third-party SDK of any kind.
-        </p>
+        <p>If a service below doesn't say how to stop it, the only way is to disable Tsumu.</p>
+        <List>
+          <li><B>YouTube, for video details:</B> for each video you open, and repeatedly while tracking it, Tsumu sends the video ID to YouTube's search and public pages, or asks for the channel by its handle. After some updates it also does this once for videos in your history. These requests carry no cookies. Switching a video off stops the repeated ones.</li>
+          <li><B>YouTube, for Hide non-target videos:</B> while you browse YouTube, Tsumu sends the IDs of videos shown to you, even if you don't open them, without cookies. This is on by default once you choose a target language. Turn off <B>Hide non-target videos</B> to stop it.</li>
+          <li><B>Picture servers</B> (YouTube, Netflix, Twitch, Steam, your Jellyfin server or another site you tracked): the popup and dashboard load pictures from them, as any page would. For YouTube, the request includes the video ID and your YouTube cookies, so YouTube can link it to your account. Delete the item from Tsumu to stop it.</li>
+          <li><B>The site you are on, to check for Jellyfin:</B> on every site except YouTube, Netflix and Twitch, Tsumu requests <C>/System/Info/Public</C> without cookies, usually once per site in each tab. It keeps the answer in that site's storage until you close the tab.</li>
+          <li><B>Your Jellyfin server:</B> Tsumu asks it for the playing video's details, as your signed-in user.</li>
+          <li><B>Steam</B> (<C>api.steampowered.com</C>): Tsumu sends your API key and SteamID64 to ask for your running game, name, picture and game list. It does this about every half minute while the browser is open, and when you use Steam features in Tsumu. To look up a game's name and pictures it sends only the app ID. <B>Disconnect Steam</B> stops all of this and deletes the key, the ID and your game lists.</li>
+          <li><B>Anki</B> (AnkiConnect, on your computer): Tsumu asks for your deck list and, every few seconds, for the review log of the decks you chose. It uses only when and for how long cards were answered. Nothing leaves your computer. Turn off Anki to stop it.</li>
+          <li><B>Google</B> (<C>accounts.google.com</C>, <C>googleapis.com</C>): Tsumu sends the sign-in, your account's email to renew it, and the Sync files below. It syncs about every 15 minutes, after a session ends, when you open Tsumu or the browser, and when you press <B>Sync now</B>. Turn off Sync to stop it.</li>
+        </List>
+        <p>Tsumu makes no requests of its own to Netflix, Twitch or Migaku, apart from pictures. You sign in to Steam and Google on their own pages, so Tsumu never sees those passwords. Steam returns your ID through an address that does not exist (<C>tsumu.invalid</C>), which Tsumu reads from the tab before closing it. Each service's own privacy policy covers what it keeps.</p>
+      </>
+    ),
+  },
+  {
+    heading: "Sync and exported files",
+    body: (
+      <>
+        <p>Sync can reach only Tsumu's private folder in your Google Drive (<C>drive.appdata</C>), nothing else there.</p>
+        <List>
+          <li><B>Included</B>, in Sync and in <B>Export Data</B>: your history, what you add, video languages, channels, preferences, deleted items, and your Steam, Anki and Migaku choices.</li>
+          <li><B>Never included:</B> your Steam key and SteamID64, Anki's address, how far decks were read, and Google's token and email. Sync also leaves out sessions still running.</li>
+        </List>
+        <p>The files are plain text that Tsumu does not encrypt. Your Google account protects the ones in Drive.</p>
       </>
     ),
   },
   {
     heading: "Permissions",
     body: (
-      <ul className="flex flex-col gap-2 list-disc list-inside">
-        <li><strong className="text-secondary">storage</strong> — save your settings and local tracking data.</li>
-        <li><strong className="text-secondary">alarms</strong> — keep the background service worker alive so an in-progress session isn't lost.</li>
-        <li><strong className="text-secondary">tabs</strong> — detect which tab is currently active so tracking follows the right video, jump back to a tab when opening a saved timestamp, and open or focus the dashboard from its keyboard shortcut.</li>
-        <li><strong className="text-secondary">windows</strong> (Chrome only) — focus the correct window when opening a saved timestamp or the dashboard, and clean up tracking state when a window closes.</li>
-        <li><strong className="text-secondary">Host access to youtube.com and netflix.com</strong> — read video/channel info, show the in-page language badge, and make the YouTube requests described above.</li>
-        <li><strong className="text-secondary">Host access to api.steampowered.com</strong> — make the Steam requests described above. Nothing is requested from it until you connect Steam.</li>
-        <li><strong className="text-secondary">Host access to localhost (127.0.0.1)</strong> — reach AnkiConnect on your own computer, as described above. Nothing is requested from it until you turn Anki on.</li>
-        <li><strong className="text-secondary">identity and host access to googleapis.com</strong> (both optional, asked for only when you press Connect) — sign in to Google and make the Google Drive requests described above. Nothing is requested until you turn Sync on, and if you decline the permission, Sync stays off.</li>
-        <li><strong className="text-secondary">Content scripts on twitch.tv and study.migaku.com</strong> — read the stream's language and show the badge on Twitch, and read your Migaku review database as described above. Nothing is read until you turn Migaku on.</li>
-        <li><strong className="text-secondary">Content scripts on every web page.</strong> Two of them run everywhere: one makes the Jellyfin check described above, and one looks for a <code className="text-green">&lt;video&gt;</code>. On a page that is not Jellyfin, it reads the video's title, duration and a frame sample to recognise it, asks Tsumu's own storage whether you already tracked it, and otherwise shows a small button that asks whether to track it. Nothing is recorded until you press it. Tsumu reads nothing else from the page.</li>
-      </ul>
+      <List>
+        <li><B><C>storage</C>:</B> keep your data in the browser.</li>
+        <li><B><C>alarms</C>:</B> keep tracking alive and run the Steam, Anki and Sync checks.</li>
+        <li><B><C>tabs</C>:</B> see tab addresses to know which video is open and when you leave it, reopen videos and the dashboard, and finish the Steam sign-in.</li>
+        <li><B><C>windows</C></B> (Chrome): bring the right window forward, and end tracking when one closes.</li>
+        <li><B>YouTube and Netflix:</B> read video details, show the language badge and make the YouTube requests above.</li>
+        <li><B><C>api.steampowered.com</C>:</B> Steam. Not used until you connect it.</li>
+        <li><B><C>127.0.0.1</C> and <C>localhost</C>:</B> Anki. Not used until you turn it on.</li>
+        <li><B><C>identity</C> and <C>www.googleapis.com</C>:</B> Sync. Asked for when you press <B>Connect</B>, except that Firefox grants <C>identity</C> at install. Firefox also asks you to agree to send browsing activity, which goes to your Drive.</li>
+        <li><B>Access to all sites:</B> read pages as described above, including Twitch and Migaku.</li>
+      </List>
     ),
   },
   {
-    heading: "Your control over your data",
+    heading: "Your choices",
     body: (
-      <>
-        <p>
-          The extension's Settings page has <strong className="text-secondary">Export Data</strong>
-          {" "}and <strong className="text-secondary">Import Data</strong> controls, and a{" "}
-          <strong className="text-secondary">Delete All Data</strong> control in its last section,
-          that give you full access to and control over everything stored locally. Deleting removes
-          your history, saved timestamps, mined videos, settings and Steam connection (including
-          the API key).
-        </p>
-        <p className="mt-3">With Sync on, there are three ways to leave it:</p>
-        <ul className="mt-2 flex flex-col gap-2 list-disc list-inside">
-          <li><strong className="text-secondary">Turning Sync off</strong> (the switch in Sync's settings) disconnects: it removes the sign-in token and the account's address from this browser and stops syncing. Nothing is deleted here or in your Drive.</li>
-          <li><strong className="text-secondary">Delete cloud copy</strong> (a button in Sync's settings, with a confirmation) deletes Tsumu's files from your Drive and turns Sync off on this device. The data on this device stays. A device that is still connected puts its data back at its next sync, so disconnect the others first.</li>
-          <li><strong className="text-secondary">Delete All Data</strong> first turns Sync off and does not touch your Drive, because deleting here while connected would bring everything back from it. To remove the Drive copy too, use Delete cloud copy first, or Google Drive's Settings, Manage apps.</li>
-        </ul>
-        <p className="mt-3">
-          A single video can be switched off from its badge, and per-video language choices can be
-          cleared. Uninstalling the extension removes all of its local data. An exported file holds
-          your titles, channels, page addresses and timestamps as plain JSON.
-        </p>
-      </>
+      <List>
+        <li><B>Export, import or delete:</B> in Settings. <B>Delete All Data</B> erases everything in this browser and turns Sync off, but leaves the copy in your Drive. Uninstalling also erases everything in this browser.</li>
+        <li><B>One video:</B> switch it off from its badge, or clear the language you picked.</li>
+        <li><B>Turn off Sync:</B> deletes the token and email from this browser. Your data stays here and in Drive. Tsumu keeps the access you gave it in Google until you remove it in your Google account.</li>
+        <li><B>Delete cloud copy:</B> deletes the Drive files and turns Sync off on this device. Disconnect your other devices first, or they will upload their data again. You can also delete the files in Google Drive under <B>Settings, Manage apps</B>.</li>
+      </List>
     ),
   },
   {
     heading: "Contact",
     body: (
-      <p>
-        Questions about this policy:{" "}
-        <a href="mailto:adrephos@gmail.com" className="text-green hover:underline">
-          adrephos@gmail.com
-        </a>
-      </p>
+      <a href="mailto:adrephos@gmail.com" className="text-green hover:underline">
+        adrephos@gmail.com
+      </a>
     ),
   },
 ];
@@ -125,8 +129,8 @@ export const PrivacyPage = () => (
   <TsumuLayout
     page="privacy"
     title="Privacy Policy"
-    meta="Last updated: 2026-11-20"
-    lead="Tsumu is a browser extension that tracks how much time you spend watching content in your target language on YouTube, Netflix, Twitch and Jellyfin, and on any other site where you choose to turn it on, lets you log other activity by hand, and, if you turn them on, counts the time you play the games you choose on Steam and the time you spend answering Anki and Migaku cards. This page explains what data it handles and why."
+    meta="Last updated: 2026-12-25"
+    lead="What the Tsumu browser extension stores, reads and sends, and how to stop it."
   >
     {SECTIONS.map(({ heading, body }) => (
       <TsumuSection key={heading} heading={heading}>
